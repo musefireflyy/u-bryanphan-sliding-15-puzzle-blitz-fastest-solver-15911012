@@ -124,7 +124,8 @@ def load_tables():
     here = os.path.dirname(os.path.abspath(__file__))
     # table.txt holds six base64 blocks separated by blank lines, one
     # xz stream per group table, in the order A0 A1 A2 T0 T1 T2; each
-    # block is wrapped at 100 characters purely to keep lines short.
+    # block is wrapped at 4000 characters (finisher re-check, 27 Dec:
+    # decoded tables unchanged, all kit examples byte-identical).
     with open(os.path.join(here, "table.txt"), "r", encoding="ascii") as fh:
         blocks = fh.read().strip().split("\n\n")
     tables = tuple(
